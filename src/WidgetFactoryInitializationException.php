@@ -17,9 +17,9 @@ final class WidgetFactoryInitializationException extends RuntimeException implem
         return 'Failed to create a widget because WidgetFactory is not initialized.';
     }
 
-    public function getSolution(): ?string
+    public function getSolution(): string
     {
-        return <<<'SOLUTION'
+        $solution = <<<'SOLUTION'
 To initialize the widget factory call `WidgetFactory::initialize()` before using the widget.
 It is a good idea to do that for the whole application.
 
@@ -46,5 +46,7 @@ Yiisoft\Widget\WidgetFactory::initialize(
 
 See Yii example in the configuration file of this package `config/bootstrap.php`.
 SOLUTION;
+
+        return $solution;
     }
 }

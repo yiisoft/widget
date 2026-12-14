@@ -12,7 +12,6 @@
 [![Code Coverage](https://codecov.io/gh/yiisoft/widget/branch/master/graph/badge.svg)](https://codecov.io/gh/yiisoft/widget)
 [![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyiisoft%2Fwidget%2Fmaster)](https://dashboard.stryker-mutator.io/reports/github.com/yiisoft/widget/master)
 [![static analysis](https://github.com/yiisoft/widget/workflows/static%20analysis/badge.svg)](https://github.com/yiisoft/widget/actions?query=workflow%3A%22static+analysis%22)
-[![type-coverage](https://shepherd.dev/github/yiisoft/widget/coverage.svg)](https://shepherd.dev/github/yiisoft/widget)
 
 Widgets are reusable building blocks used to create complex and configurable
 user interface elements in an object-oriented fashion.

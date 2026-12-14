@@ -89,8 +89,8 @@ abstract class Widget implements NoEncodeStringableInterface
     /**
      * Creates a widget instance.
      *
-     * @param array $constructorArguments The constructor arguments.
-     * @param array $config The configuration for creating a widget. For a description of the configuration syntax, see
+     * @param array<array-key, mixed> $constructorArguments The constructor arguments.
+     * @param array<string, mixed> $config The configuration for creating a widget. For a description of the configuration syntax, see
      * array definitions documentation in the Yii Definitions by link
      * {@link https://github.com/yiisoft/definitions#arraydefinition).
      * @param string|null $theme The widget theme.
@@ -107,6 +107,7 @@ abstract class Widget implements NoEncodeStringableInterface
         array $config = [],
         ?string $theme = null,
     ): static {
+        /** @var array<string, mixed> $config Keys are validated to be strings by the helper. */
         $config = ArrayDefinitionHelper::merge(
             static::getThemeConfig($theme),
             $config,
@@ -115,7 +116,10 @@ abstract class Widget implements NoEncodeStringableInterface
 
         $config[ArrayDefinition::CLASS_NAME] = static::class;
 
-        return WidgetFactory::createWidget($config, $theme);
+        $widget = WidgetFactory::createWidget($config, $theme);
+
+        /** @var static $widget */
+        return $widget;
     }
 
     /**
@@ -132,7 +136,7 @@ abstract class Widget implements NoEncodeStringableInterface
      *
      * @param string|null $theme The widget theme.
      *
-     * @return array Configuration in the form of array definition (see syntax description in the Yii Definitions
+     * @return array<string, mixed> Configuration in the form of array definition (see syntax description in the Yii Definitions
      * documentation by link {@link https://github.com/yiisoft/definitions#arraydefinition}).
      *
      * @infection-ignore-all

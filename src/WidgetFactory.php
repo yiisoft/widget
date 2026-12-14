@@ -29,14 +29,14 @@ final class WidgetFactory
     private static ?Factory $factory = null;
 
     /**
-     * @psalm-var array<string, array<string, array>>
+     * @var array<string, array<string, array<string, mixed>>>
      */
     private static array $themes = [];
 
     private static ?string $defaultTheme = null;
 
     /**
-     * @psalm-var array<string, string>
+     * @var array<string, string>
      */
     private static array $widgetDefaultThemes = [];
 
@@ -46,9 +46,9 @@ final class WidgetFactory
     private function __construct() {}
 
     /**
-     * @psalm-param array<string, mixed> $definitions
-     * @psalm-param array<string, array<string, array>> $themes
-     * @psalm-param array<string, string> $widgetDefaultThemes
+     * @param array<string, mixed> $definitions
+     * @param array<string, array<string, array<string, mixed>>> $themes
+     * @param array<string, string> $widgetDefaultThemes
      *
      * @throws InvalidConfigException
      *
@@ -84,7 +84,7 @@ final class WidgetFactory
     /**
      * Creates a widget defined by config passed.
      *
-     * @param array $config The parameters for creating a widget.
+     * @param array<string, mixed> $config The parameters for creating a widget.
      * @param string|null $theme The widget theme.
      *
      * @throws CircularReferenceException
@@ -94,8 +94,6 @@ final class WidgetFactory
      *
      * @see Factory::create()
      *
-     * @psalm-suppress MixedInferredReturnType
-     * @psalm-suppress MixedReturnStatement
      */
     public static function createWidget(array $config, ?string $theme = null): Widget
     {
@@ -113,7 +111,7 @@ final class WidgetFactory
         }
 
         try {
-            return self::$factory->create($config);
+            $widget = self::$factory->create($config);
         } catch (FactoryNotInstantiableException $exception) {
             /**
              * @var string $className When `$className` is not string, `$factory->create()` does not throw
@@ -121,9 +119,14 @@ final class WidgetFactory
              */
             throw new NotInstantiableException($className, self::$initialized, $exception);
         }
+
+        /** @var Widget $widget */
+        return $widget;
     }
 
     /**
+     * @param array<array-key, mixed> $themes
+     *
      * @throws InvalidConfigException
      */
     private static function assertThemesStructure(array $themes): void
@@ -165,6 +168,8 @@ final class WidgetFactory
     }
 
     /**
+     * @param array<array-key, mixed> $value
+     *
      * @throws InvalidConfigException
      */
     private static function assertWidgetDefaultThemesStructure(array $value): void
