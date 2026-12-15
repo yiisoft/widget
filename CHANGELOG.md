@@ -2,9 +2,8 @@
 
 ## 2.2.3 under development
 
-- Enh #133: Add PHP 8.6 support (@dyaskur)
-- Chg #132: Replace Psalm with PHPStan (@dyaskur)
 - Chg #132: Replace Psalm with PHPStan (@dyaskur, @vjik)
+- Enh #133: Add PHP 8.6 support (@dyaskur)
 - Enh #125: Explicitly import functions in "use" section (@vjik)
 - Enh #132: Narrow `WidgetFactoryInitializationException::getSolution()` return type from `string|null` to
   `string` (@dyaskur)

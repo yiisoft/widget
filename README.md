@@ -42,7 +42,7 @@ final class MyWidget extends \Yiisoft\Widget\Widget
 {
     public function render(): string
     {
-        return 'My first widget.'.
+        return 'My first widget.';
     }
 }
 ```
