@@ -1,5 +1,9 @@
 # Yii Widget Change Log
 
+## 2.2.4 under development
+
+- no changes in this release.
+
 ## 2.2.3 December 15, 2026
 
 - Chg #132: Replace Psalm with PHPStan (@dyaskur, @vjik)
