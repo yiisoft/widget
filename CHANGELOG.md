@@ -2,7 +2,10 @@
 
 ## 2.2.3 under development
 
+- Chg #132: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Enh #125: Explicitly import functions in "use" section (@vjik)
+- Enh #132: Narrow `WidgetFactoryInitializationException::getSolution()` return type from `string|null` to
+  `string` (@dyaskur)
 
 ## 2.2.2 March 18, 2026
 

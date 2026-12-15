@@ -17,7 +17,7 @@ final class WidgetFactoryInitializationException extends RuntimeException implem
         return 'Failed to create a widget because WidgetFactory is not initialized.';
     }
 
-    public function getSolution(): ?string
+    public function getSolution(): string
     {
         return <<<'SOLUTION'
 To initialize the widget factory call `WidgetFactory::initialize()` before using the widget.
