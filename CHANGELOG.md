@@ -1,12 +1,12 @@
 # Yii Widget Change Log
 
-## 2.2.3 under development
+## 2.2.3 December 15, 2026
 
 - Chg #132: Replace Psalm with PHPStan (@dyaskur, @vjik)
-- Enh #133: Add PHP 8.6 support (@dyaskur)
 - Enh #125: Explicitly import functions in "use" section (@vjik)
 - Enh #132: Narrow `WidgetFactoryInitializationException::getSolution()` return type from `string|null` to
   `string` (@dyaskur)
+- Enh #133: Add PHP 8.6 support (@dyaskur)
 
 ## 2.2.2 March 18, 2026
 
