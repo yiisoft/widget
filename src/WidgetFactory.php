@@ -111,7 +111,8 @@ final class WidgetFactory
         }
 
         try {
-            $widget = self::$factory->create($config);
+            /** @var Widget */
+            return self::$factory->create($config);
         } catch (FactoryNotInstantiableException $exception) {
             /**
              * @var string $className When `$className` is not string, `$factory->create()` does not throw
@@ -119,9 +120,6 @@ final class WidgetFactory
              */
             throw new NotInstantiableException($className, self::$initialized, $exception);
         }
-
-        /** @var Widget $widget */
-        return $widget;
     }
 
     /**
