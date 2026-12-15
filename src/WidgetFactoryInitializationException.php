@@ -19,7 +19,7 @@ final class WidgetFactoryInitializationException extends RuntimeException implem
 
     public function getSolution(): string
     {
-        $solution = <<<'SOLUTION'
+        return <<<'SOLUTION'
 To initialize the widget factory call `WidgetFactory::initialize()` before using the widget.
 It is a good idea to do that for the whole application.
 
@@ -46,7 +46,5 @@ Yiisoft\Widget\WidgetFactory::initialize(
 
 See Yii example in the configuration file of this package `config/bootstrap.php`.
 SOLUTION;
-
-        return $solution;
     }
 }

@@ -97,7 +97,9 @@ final class WidgetFactory
      */
     public static function createWidget(array $config, ?string $theme = null): Widget
     {
-        self::$factory ??= new Factory();
+        if (self::$factory === null) {
+            self::$factory = new Factory();
+        }
 
         $className = $config[ArrayDefinition::CLASS_NAME] ?? null;
         if (is_string($className)) {
@@ -125,7 +127,7 @@ final class WidgetFactory
     }
 
     /**
-     * @param array<array-key, mixed> $themes
+     * @param mixed[] $themes
      *
      * @throws InvalidConfigException
      */
@@ -168,7 +170,7 @@ final class WidgetFactory
     }
 
     /**
-     * @param array<array-key, mixed> $value
+     * @param mixed[] $value
      *
      * @throws InvalidConfigException
      */
